@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Asif Wingo Expert — WinGo Smart Flow & Trap Detector Engine</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap');
+
+        :root {
+            --bg-deep: #050816;
+            --card-glass: rgba(12, 19, 39, 0.94);
+            --white-stroke: rgba(148, 163, 184, 0.26);
+            --accent-cyan: #42e8ff;
+            --accent-purple: #a78bfa;
+            --accent-green: #34d399;
+            --accent-red: #fb7185;
+            --gold: #fbbf24;
+            --skip-orange: #fb923c;
+            --text-main: #f8fafc;
+            --text-sub: #9aa9c2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+        html { min-height: 100%; background: #050816; }
+        body {
+            min-height: 100vh;
+            padding: 22px 12px 30px;
+            overflow-x: hidden;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background:
+                radial-gradient(ellipse at 12% 8%, rgba(34,211,238,.17), transparent 34%),
+                radial-gradient(ellipse at 90% 22%, rgba(139,92,246,.19), transparent 32%),
+                radial-gradient(ellipse at 50% 100%, rgba(16,185,129,.09), transparent 40%),
+                linear-gradient(145deg, #050816 0%, #0b1024 48%, #070b18 100%);
+            background-attachment: fixed;
+        }
+
+        .app-card {
+            width: 100%;
+            max-width: 480px;
+            padding: 17px;
+            border: 1px solid rgba(125, 211, 252, .32);
+            border-radius: 27px;
+            background: linear-gradient(155deg, rgba(17, 27, 53, .97), rgba(7, 12, 28, .97));
+            box-shadow: 0 24px 70px rgba(0,0,0,.48), 0 0 35px rgba(34,211,238,.10), inset 0 1px 0 rgba(255,255,255,.09);
+            backdrop-filter: blur(22px);
+        }
+
+        .hidden { display: none !important; }
+
+        /* Professional English Member Key Login Dashboard */
+        .auth-shell { padding: 8px 4px 4px; }
+        .auth-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(148, 163, 184, .18);
+        }
+        .auth-brand {
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--accent-cyan);
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+        .auth-badge {
+            font-size: 8.5px;
+            font-weight: 800;
+            color: var(--gold);
+            background: rgba(251, 191, 36, .12);
+            border: 1px solid rgba(251, 191, 36, .42);
+            padding: 4px 9px;
+            border-radius: 999px;
+            letter-spacing: .5px;
+        }
+        .auth-heading {
+            font-size: 18px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+        .auth-caption {
+            font-size: 10.5px;
+            color: var(--text-sub);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        .auth-label {
+            display: block;
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            margin-bottom: 6px;
+        }
+        .auth-input {
+            width: 100%;
+            background: rgba(4, 9, 22, .85);
+            border: 1px solid rgba(148, 163, 184, .28);
+            color: #ffffff;
+            padding: 12px 14px;
+            border-radius: 13px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            outline: none;
+            margin-bottom: 12px;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+        .auth-input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(66, 232, 255, .14);
+        }
+        .auth-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #42e8ff, #34d399);
+            color: #050816;
+            border: none;
+            padding: 12px 14px;
+            border-radius: 13px;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .auth-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+        .auth-status {
+            margin-top: 11px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--gold);
+            min-height: 16px;
+        }
+        .auth-status.error-msg { color: var(--accent-red); }
+        .auth-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(148, 163, 184, .14);
+        }
+        .device-pill {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--text-sub);
+            background: rgba(4, 9, 22, .75);
+            border: 1px solid rgba(148, 163, 184, .18);
+            padding: 6px 10px;
+            border-radius: 9px;
+            word-break: break-all;
+        }
+
+        .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; padding: 3px 2px 13px; border-bottom: 1px solid rgba(148,163,184,.18); }
+        .header-title { min-width: 0; }
+        .header-title h1 { font-size: 11px; line-height: 1.5; letter-spacing: 1.15px; color: #eafaff; font-weight: 800; text-transform: uppercase; text-shadow: 0 0 16px rgba(66,232,255,.28); }
+        .top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+        .pin-btn {
+            background: rgba(52, 211, 153, .14);
+            color: var(--accent-green);
+            border: 1px solid rgba(52, 211, 153, .55);
+            font-size: 9px;
+            font-weight: 800;
+            padding: 7px 9px;
+            border-radius: 20px;
+            cursor: pointer;
+            letter-spacing: .3px;
+        }
+        .exit-btn {
+            background: rgba(251, 113, 133, .15);
+            color: var(--accent-red);
+            border: 1px solid rgba(251, 113, 133, .55);
+            font-size: 9px;
+            font-weight: 800;
+            padding: 7px 9px;
+            border-radius: 20px;
+            cursor: pointer;
+            letter-spacing: .3px;
+        }
+        .telegram-btn {
+            flex: 0 0 auto;
+            padding: 8px 11px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 20px;
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(135deg, #1598e8, #1265c7);
+            box-shadow: 0 5px 16px rgba(14,116,210,.28);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .35px;
+        }
+
+        .screen {
+            overflow: hidden;
+            padding: 27px 12px 23px;
+            margin-bottom: 13px;
+            text-align: center;
+            border: 1px solid rgba(66,232,255,.38);
+            border-radius: 22px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(34,211,238,.16), transparent 65%), linear-gradient(160deg, rgba(19,34,65,.98), rgba(5,11,27,.98));
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 12px 30px rgba(0,0,0,.22);
+        }
+        .pred-label { color: #9fb6d3; font-size: 10px; font-weight: 800; letter-spacing: 2.4px; }
+        .pred-trend { font-size: clamp(38px, 11vw, 50px); line-height: 1.15; font-weight: 900; margin: 14px 0; color: #f8fdff; letter-spacing: 2px; text-shadow: 0 0 12px rgba(66,232,255,.55), 0 0 32px rgba(66,232,255,.24); }
+        .pred-trend.skip-mode { color: #ffb36b; text-shadow: 0 0 16px rgba(249,115,22,.55), 0 0 32px rgba(249,115,22,.2); }
+        .phase-indicator { max-width: 100%; display: inline-flex; padding: 7px 14px; border-radius: 999px; font-weight: 800; margin-top: 6px; background: rgba(34,211,238,.11); border: 1px solid rgba(66,232,255,.65); color: #7deeff; font-size: 9px; letter-spacing: .35px; }
+        .phase-indicator.skip-phase { background: rgba(249,115,22,.13); border-color: rgba(251,146,60,.7); color: #ffb36b; }
+
+        .period-box, .timer-container, .logic-panel, .history-container {
+            border: 1px solid rgba(148,163,184,.22);
+            border-radius: 17px;
+            background: linear-gradient(145deg, rgba(17,27,50,.92), rgba(8,14,31,.96));
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 7px 18px rgba(0,0,0,.15);
+        }
+        .period-box { padding: 13px 14px; margin-bottom: 11px; gap: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .period-box > div { min-width: 0; }
+        #targetPeriod, #lastNum { display: block; margin-top: 4px; font-size: 15px !important; overflow-wrap: anywhere; }
+        .timer-container { padding: 12px; margin-bottom: 12px; text-align: center; background: radial-gradient(ellipse at center, rgba(16,185,129,.10), transparent 72%), rgba(8,14,31,.96); }
+        .timer-clock { font-size: 27px; font-weight: 900; font-family: monospace; letter-spacing: 2px; color: #55edb2; text-shadow: 0 0 18px rgba(52,211,153,.3); }
+
+        .logic-panel { padding: 13px; margin-bottom: 12px; display: none; }
+        .logic-panel.unlocked { display: block; }
+        .logic-panel > div:first-child { font-size: 10px !important; letter-spacing: .8px; margin-bottom: 8px !important; }
+        .logic-box { min-height: 43px; padding: 11px 12px; border: 1px solid rgba(148,163,184,.12); border-radius: 11px; background: rgba(4,9,22,.72); color: #d7e4f5; font-size: 10px; line-height: 1.65; text-align: left; }
+
+        .history-container { padding: 13px 10px 9px; overflow: hidden; }
+        .history-container > div:first-child { align-items: center; gap: 8px; font-size: 9px !important; letter-spacing: .55px; }
+        #winRateText { text-align: right; line-height: 1.5; }
+        .history-table { width: 100%; border-collapse: collapse; font-size: 9.5px; text-align: center; border-spacing: 0; }
+        .history-table th { padding: 10px 3px; color: #a8bad3; font-size: 8px; letter-spacing: .65px; white-space: nowrap; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .history-table td { padding: 10px 3px; border-bottom: 1px solid rgba(148,163,184,.10); color: #e4edf8; overflow-wrap: anywhere; }
+        .history-table tbody tr:nth-child(odd) { background: rgba(148,163,184,.035); }
+        .history-table tbody tr:last-child td { border-bottom: 0; }
+        .badge-win, .badge-loss, .badge-skip { display: inline-block; min-width: 47px; padding: 4px 6px; border-radius: 6px; font-size: 8px; font-weight: 800; letter-spacing: .3px; }
+        .badge-win { background: rgba(16,185,129,.13); border: 1px solid rgba(52,211,153,.6); color: #6ee7b7; }
+        .badge-loss { background: rgba(251,113,133,.13); border: 1px solid rgba(251,113,133,.6); color: #fda4af; }
+        .badge-skip { background: rgba(251,146,60,.13); border: 1px solid rgba(251,146,60,.6); color: #fdba74; }
+
+        @media (max-width: 360px) {
+            body { padding: 12px 7px 22px; }
+            .app-card { padding: 12px 10px; border-radius: 21px; }
+            .top-bar { align-items: flex-start; flex-wrap: wrap; }
+            .header-title h1 { font-size: 9px; }
+            .telegram-btn { padding: 7px 8px; font-size: 8px; }
+            .period-box { padding: 11px 9px; }
+            .history-table { font-size: 8.5px; }
+            .history-table th { font-size: 7px; }
+        }
+    </style>
+
+    <!-- Firebase SDKs, Member Key Device-Lock & Cloud Sync -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCLBtPq8xK9COk6GZyC-zHEtLFfW8-qQH0",
+            authDomain: "ghugh-b4903.firebaseapp.com",
+            projectId: "ghugh-b4903",
+            storageBucket: "ghugh-b4903.firebasestorage.app",
+            messagingSenderId: "960134803091",
+            appId: "1:960134803091:web:795feeb01f4199bbeee766",
+            measurementId: "G-N87ZW6067E"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        function getBoundDeviceId() {
+            let devId = localStorage.getItem("wingo_bound_device_id");
+            if (!devId) {
+                const raw = [
+                    navigator.userAgent || "ua",
+                    screen.width + "x" + screen.height,
+                    Intl.DateTimeFormat().resolvedOptions().timeZone || "tz",
+                    crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)
+                ].join("|");
+                let hash = 0;
+                for (let i = 0; i < raw.length; i++) {
+                    hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+                    hash |= 0;
+                }
+                devId = "DEV-" + Math.abs(hash).toString(36).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
+                localStorage.setItem("wingo_bound_device_id", devId);
+            }
+            return devId;
+        }
+
+        const currentDeviceId = getBoundDeviceId();
+        window.currentBoundDeviceId = currentDeviceId;
+
+        let userId = localStorage.getItem("wingo_user_id");
+        if (!userId) {
+            userId = "User_" + Math.random().toString(36).substring(2, 9);
+            localStorage.setItem("wingo_user_id", userId);
+        }
+
+        window.verifyMemberKeyAccess = async function(rawKey) {
+            const cleanKey = (rawKey || "").trim();
+            if (!cleanKey || cleanKey.length < 3 || cleanKey.length > 40) {
+                return { ok: false, msg: "Please enter a valid member access key.", isError: true };
+            }
+
+            try {
+                const keyRef = doc(db, "member_keys", cleanKey);
+                const keySnap = await getDoc(keyRef);
+
+                if (!keySnap.exists()) {
+                    return { ok: false, msg: "Invalid access key. Key not found.", isError: true };
+                }
+
+                const keyData = keySnap.data() || {};
+                if (keyData.active !== true) {
+                    return { ok: false, msg: "This access key is currently inactive.", isError: true };
+                }
+
+                const savedDeviceId = String(keyData.deviceId || "").trim();
+
+                if (!savedDeviceId) {
+                    await updateDoc(keyRef, {
+                        deviceId: currentDeviceId,
+                        lastLoginAt: serverTimestamp()
+                    });
+                } else if (savedDeviceId !== currentDeviceId) {
+                    return { ok: false, msg: "Access denied. Key is locked to another device.", isError: true };
+                } else {
+                    await updateDoc(keyRef, {
+                        lastLoginAt: serverTimestamp()
+                    });
+                }
+
+                localStorage.setItem("wingo_active_member_key", cleanKey);
+                return { ok: true, key: cleanKey };
+            } catch (err) {
+                return { ok: false, msg: "Connection error: " + (err.message || err), isError: true };
+            }
+        };
+
+        window.syncFlowActivityToCloud = async function(historyLogs, totalWins, totalLosses, totalSkipped, currentDecision) {
+            try {
+                const activeKey = localStorage.getItem("wingo_active_member_key") || "UNKNOWN";
+                const userDocRef = doc(db, "users_activity", userId);
+                const userDocCheck = await getDoc(userDocRef);
+
+                if (userDocCheck.exists() && userDocCheck.data().isBanned === true) {
+                    alert("Your account has been permanently banned by the administrator.");
+                    document.body.innerHTML = "<h1 style='color:red; text-align:center; margin-top:20vh;'>ACCESS DENIED: Your account has been permanently banned by Administrator.</h1>";
+                    return;
+                }
+
+                await setDoc(userDocRef, {
+                    userId: userId,
+                    memberKey: activeKey,
+                    deviceId: currentDeviceId,
+                    engineType: "Smart Flow & Trap Detector",
+                    lastUpdated: new Date().toISOString(),
+                    wins: totalWins,
+                    losses: totalLosses,
+                    skipped: totalSkipped,
+                    lastDecision: currentDecision || "ANALYZING...",
+                    isBanned: false,
+                    history: historyLogs.slice(0, 500)
+                }, { merge: true });
+            } catch (e) {
+                console.error("Cloud Sync Error: ", e);
+            }
+        };
+    </script>
+</head>
+<body>
+
+<!-- Professional English Member Key Login Dashboard -->
+<div class="app-card" id="authGateCard">
+    <div class="auth-shell">
+        <div class="auth-header">
+            <div class="auth-brand">Asif Wingo Expert</div>
+            <div class="auth-badge">DEVICE LOCKED</div>
+        </div>
+
+        <div class="auth-heading">Member Authorization</div>
+        <div class="auth-caption">Enter your assigned access key to unlock the WinGo Smart Flow &amp; Trap Detector Engine. First login automatically binds this device.</div>
+
+        <label class="auth-label" for="memberKeyField">Member Access Key</label>
+        <input type="text" id="memberKeyField" class="auth-input" placeholder="e.g. XK9-482-M" autocomplete="off" />
+        <button type="button" id="unlockEngineBtn" class="auth-btn">Authenticate &amp; Launch</button>
+
+        <div class="auth-status" id="authStatusMsg"></div>
+
+        <div class="auth-meta">
+            <div class="device-pill" id="deviceIdPreview">Device ID: Initializing...</div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Smart Flow & Trap Detector Card (Locked by default) -->
+<div class="app-card hidden" id="mainEngineCard">
+    <div class="top-bar">
+        <div class="header-title"><h1>WIN GO SMART FLOW &amp; TRAP DETECTOR</h1></div>
+        <div class="top-actions">
+            <button type="button" class="pin-btn" id="secretToggleBtn" onclick="toggleSecretLogic()" title="Admin Logic Panel">🔒 LOGIC</button>
+            <button type="button" class="exit-btn" id="lockToolBtn" title="Lock Session">EXIT</button>
+            <a href="https://t.me/AsifWingoExperttrick" target="_blank" class="telegram-btn">JOIN TELEGRAM</a>
+        </div>
+    </div>
+
+    <div class="screen">
+        <div class="pred-label">FLOW SIGNAL</div>
+        <div class="pred-trend" id="predTrend">ANALYZING...</div>
+        <div class="phase-indicator" id="phaseMode">⚡ Smart Flow Active</div>
+    </div>
+
+    <div class="period-box">
+        <div><div style="font-size:9px; color:var(--text-sub)">TARGET PERIOD</div><div style="font-size:14px; font-weight:900; color:var(--gold)" id="targetPeriod">----</div></div>
+        <div style="text-align: right;"><div style="font-size:9px; color:var(--text-sub)">LAST RESULT</div><div style="font-size:14px; font-weight:900; color:var(--accent-cyan)" id="lastNum">-</div></div>
+    </div>
+
+    <div class="timer-container">
+        <div class="timer-clock" id="timerClock">00:30</div>
+    </div>
+
+    <div class="logic-panel" id="secretLogicPanel">
+        <div style="font-size: 9px; color: var(--accent-cyan); font-weight: 800; margin-bottom: 4px;">🧠 FLOW &amp; TRAP ANALYSIS</div>
+        <div class="logic-box" id="logicBox">> Scanning Dragon, Zig-Zag &amp; Choppy zones...</div>
+    </div>
+
+    <div class="history-container">
+        <div style="font-size:9px; color:var(--text-sub); margin-bottom:8px; display:flex; justify-content:space-between;">
+            <span id="memberSessionLabel">FLOW HISTORY</span>
+            <span id="winRateText" style="color:var(--gold)">WIN: 0/0 (SKIPPED: 0)</span>
+        </div>
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>PERIOD</th>
+                    <th>RESULT</th>
+                    <th>PREDICT</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+            <tbody id="historyBody">
+                <tr><td colspan="4" style="color:var(--text-sub);">Connecting...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const SECRET_PIN = "7860";
+    let isLogicVisible = false;
+    let isEngineStarted = false;
+    let timerIntervalHandle = null;
+
+    function toggleSecretLogic() {
+        const panel = document.getElementById('secretLogicPanel');
+        const btn = document.getElementById('secretToggleBtn');
+
+        if (isLogicVisible) {
+            isLogicVisible = false;
+            panel.classList.remove('unlocked');
+            btn.innerText = "🔒 LOGIC";
+            return;
+        }
+
+        const enteredPin = prompt("Enter admin PIN to view logic:");
+        if (enteredPin === SECRET_PIN) {
+            isLogicVisible = true;
+            panel.classList.add('unlocked');
+            btn.innerText = "🔓 HIDE";
+        } else if (enteredPin !== null) {
+            alert("Invalid PIN.");
+        }
+    }
+
+    const WINGO_30S_API = "https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json";
+    let totalWins = 0, totalLosses = 0, totalSkipped = 0;
+    let lastPrediction = null, lastProcessedIssue = "", historyLogs = [];
+    let skipCount = 0; // سکیپ کاؤنٹر
+
+    function startTimerEngine() {
+        if (timerIntervalHandle) clearInterval(timerIntervalHandle);
+        timerIntervalHandle = setInterval(() => {
+            const remSec = 30 - (new Date().getSeconds() % 30);
+            document.getElementById('timerClock').innerText = `00:${remSec < 10 ? '0' : ''}${remSec}`;
+            if (remSec === 29 || remSec === 1) runLiveEngine();
+        }, 1000);
+    }
+
+    async function fetchDirectData() {
+        try {
+            const res = await fetch(WINGO_30S_API);
+            if (res.ok) {
+                const json = await res.json();
+                return json.data?.list || json.list || [];
+            }
+        } catch (e) {}
+        return null;
+    }
+
+    /* 🧠 SMART FLOW, DRAGON, ZIG-ZAG & TRAP DETECTOR */
+    function computeSmartFlowSignal(list) {
+        if (!list || list.length < 8) return { decision: "BIG", phase: "Initializing", reason: "Gathering records..." };
+
+        const nums = list.slice(0, 8).map(i => parseInt(i.number ?? i.num));
+        const sizes = nums.map(n => (n >= 5 ? "BIG" : "SMALL"));
+
+        // 1. اگر سکیپ کاؤنٹر لگا ہو تو پہلے اسے پورا کریں
+        if (skipCount > 0) {
+            skipCount--;
+            return {
+                decision: "SKIP ⏸️",
+                phase: "🛑 Dirty Trend Protection (Skip)",
+                reason: `Unstable or messy trend detected. System is skipping round to safeguard capital. (${skipCount} left)`
+            };
+        }
+
+        // 2. گندا / الٹا ٹرینڈ (Choppy Trap Detector): اگر پیٹرن بار بار بے ہنگم طریقے سے بدلے (مثلاً Big, Small, Big, Big, Small)
+        let alternatingChaos = (sizes[0] !== sizes[1] && sizes[1] === sizes[2] && sizes[2] !== sizes[3]);
+        if (alternatingChaos) {
+            skipCount = 1; // 1 راؤنڈ کا اسکیپ لگا دو
+            return {
+                decision: "SKIP ⏸️",
+                phase: "⚠️ Choppy Trap Detected",
+                reason: `Messy mixed pattern found in recent draws. Triggered automatic safe skip.`
+            };
+        }
+
+        // 3. ڈریگن ٹرینڈ (Dragon Streak Detection): اگر پچھلے 2 یا 3 ایک جیسے ہوں تو ڈریگن کو فالو کرو
+        if (sizes[0] === sizes[1] && sizes[1] === sizes[2]) {
+            return {
+                decision: sizes[0],
+                phase: `🐉 Dragon Streak Active (${sizes[0]})`,
+                reason: `Strong continuous streak detected. Riding the Dragon flow for ${sizes[0]}.`
+            };
+        }
+
+        // 4. زگ زیگ ٹرینڈ (Zig-Zag Detection): اگر باقاعدگی سے الٹ رہا ہو (مثلاً Big ➔ Small ➔ Big)
+        if (sizes[0] !== sizes[1] && sizes[1] !== sizes[2]) {
+            let zigZagTarget = (sizes[0] === "BIG") ? "SMALL" : "BIG";
+            return {
+                decision: zigZagTarget,
+                phase: `⚡ Clean Zig-Zag Flow`,
+                reason: `Alternating market flow detected. Playing reversal target: ${zigZagTarget}.`
+            };
+        }
+
+        // 5. ڈیفالٹ مومنٹم (Moving Sum Fallback)
+        let sum5 = nums.slice(0, 5).reduce((a, b) => a + b, 0);
+        let decision = sum5 >= 23 ? "BIG" : "SMALL";
+
+        return {
+            decision: decision,
+            phase: `📊 Balanced Flow Mode`,
+            reason: `Moving sum analysis (${sum5}) points to ${decision}.`
+        };
+    }
+
+    async function runLiveEngine() {
+        const list = await fetchDirectData();
+        if (!list || list.length === 0) return;
+
+        const latest = list[0];
+        const lastNum = parseInt(latest.number ?? latest.num);
+        const lastIssue = String(latest.issueNumber ?? latest.issue);
+        const actualSize = lastNum >= 5 ? "BIG" : "SMALL";
+
+        if (lastIssue === lastProcessedIssue) return;
+        lastProcessedIssue = lastIssue;
+
+        document.getElementById('lastNum').innerText = `${lastNum} (${actualSize})`;
+
+        try {
+            document.getElementById('targetPeriod').innerText = (BigInt(lastIssue) + 1n).toString().slice(-4);
+        } catch(e) { document.getElementById('targetPeriod').innerText = "NEXT"; }
+
+        if (lastPrediction !== null) {
+            let status = "";
+            if (lastPrediction.includes("SKIP")) {
+                status = "SKIPPED";
+                totalSkipped++;
+            } else {
+                let isWin = (actualSize === lastPrediction);
+                if (isWin) {
+                    status = "WIN";
+                    totalWins++;
+                } else {
+                    status = "LOSS";
+                    totalLosses++;
+                    // لاس ہوتے ہی 1 راؤنڈ کا اسکیپ لازمی کر دو تاکہ گندے ٹرینڈ میں لاس نہ بڑھے
+                    skipCount = 1;
+                }
+            }
+
+            historyLogs.unshift({
+                issue: lastIssue, actual: `${lastNum} (${actualSize})`,
+                pred: lastPrediction, status: status
+            });
+
+            document.getElementById('historyBody').innerHTML = historyLogs.map(item => {
+                let badgeClass = 'badge-skip';
+                if (item.status === 'WIN') badgeClass = 'badge-win';
+                if (item.status === 'LOSS') badgeClass = 'badge-loss';
+
+                return `
+                <tr>
+                    <td style="color:var(--text-sub)">${item.issue.slice(-4)}</td>
+                    <td><b>${item.actual}</b></td>
+                    <td style="font-weight:bold">${item.pred}</td>
+                    <td><span class="${badgeClass}">${item.status}</span></td>
+                </tr>
+                `;
+            }).join('');
+
+            document.getElementById('winRateText').innerText = `WIN: ${totalWins}/${totalWins + totalLosses} (SKIPPED: ${totalSkipped})`;
+        }
+
+        const evalResult = computeSmartFlowSignal(list);
+
+        const predElem = document.getElementById('predTrend');
+        predElem.innerText = evalResult.decision;
+
+        const phaseElem = document.getElementById('phaseMode');
+        phaseElem.innerText = evalResult.phase;
+
+        if (evalResult.decision.includes("SKIP")) {
+            predElem.classList.add('skip-mode');
+            phaseElem.classList.add('skip-phase');
+        } else {
+            predElem.classList.remove('skip-mode');
+            phaseElem.classList.remove('skip-phase');
+        }
+
+        document.getElementById('logicBox').innerText = evalResult.reason;
+
+        lastPrediction = evalResult.decision;
+
+        if (typeof window.syncFlowActivityToCloud === "function") {
+            window.syncFlowActivityToCloud(historyLogs, totalWins, totalLosses, totalSkipped, lastPrediction);
+        }
+    }
+
+    function launchProtectedEngine(verifiedKey) {
+        document.getElementById('authGateCard').classList.add('hidden');
+        document.getElementById('mainEngineCard').classList.remove('hidden');
+        document.getElementById('memberSessionLabel').innerText = `FLOW HISTORY • ${verifiedKey}`;
+
+        if (!isEngineStarted) {
+            isEngineStarted = true;
+            startTimerEngine();
+            runLiveEngine();
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+        const previewEl = document.getElementById('deviceIdPreview');
+        const statusEl = document.getElementById('authStatusMsg');
+        const keyInput = document.getElementById('memberKeyField');
+        const unlockBtn = document.getElementById('unlockEngineBtn');
+        const lockBtn = document.getElementById('lockToolBtn');
+
+        function setStatusMessage(text, isError = false) {
+            statusEl.innerText = text;
+            statusEl.className = isError ? "auth-status error-msg" : "auth-status";
+        }
+
+        setTimeout(() => {
+            previewEl.innerText = "Device ID: " + (window.currentBoundDeviceId || "Ready");
+        }, 150);
+
+        async function handleUnlockAttempt(keyVal) {
+            unlockBtn.disabled = true;
+            setStatusMessage("Verifying key and device lock...", false);
+
+            if (typeof window.verifyMemberKeyAccess !== "function") {
+                setStatusMessage("Initializing security module. Please try again in a moment.", true);
+                unlockBtn.disabled = false;
+                return;
+            }
+
+            const res = await window.verifyMemberKeyAccess(keyVal);
+            if (res.ok) {
+                setStatusMessage("", false);
+                launchProtectedEngine(res.key);
+            } else {
+                setStatusMessage(res.msg, Boolean(res.isError));
+            }
+            unlockBtn.disabled = false;
+        }
+
+        unlockBtn.addEventListener('click', () => {
+            handleUnlockAttempt(keyInput.value);
+        });
+
+        keyInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                handleUnlockAttempt(keyInput.value);
+            }
+        });
+
+        lockBtn.addEventListener('click', () => {
+            localStorage.removeItem("wingo_active_member_key");
+            document.getElementById('mainEngineCard').classList.add('hidden');
+            document.getElementById('authGateCard').classList.remove('hidden');
+            setStatusMessage("Session locked.", false);
+        });
+
+        const savedKey = localStorage.getItem("wingo_active_member_key");
+        if (savedKey) {
+            keyInput.value = savedKey;
+            setTimeout(() => handleUnlockAttempt(savedKey), 400);
+        }
+    });
+</script>
+
+</body>
+</html>
